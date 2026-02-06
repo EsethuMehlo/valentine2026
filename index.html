@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Changed from height to min-height for mobile browsers */
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            flex-direction: column;
+            text-align: center;
+            overflow: hidden;
+            
+            /* --- BACKGROUND IMAGE SETTINGS --- */
+            /* Replace the link inside the quotes below with your photo link */
+            background-image: url('https://i.snapcdn.app/photo?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJodHRwczovL3Njb250ZW50LmNkbmluc3RhZ3JhbS5jb20vdi90NTEuMjg4NS0xNS82MTA2Mjc4MzJfMTgzNzg5NjgxNjQxNTg3ODRfODIxMjQ3MTc1MDE0NTQ1NjQzOV9uLndlYnA_c3RwPWRzdC13ZWJwX3A2NDB4NjQwX3NoMC4wOCZlZmc9ZXlKMlpXNWpiMlJsWDNSaFp5STZJbWx0WVdkbFgzVnliR2RsYmk0eE5EUXdlREU0TURBdWMyUnlMbVk0TWpjNE55NWtaV1poZFd4MFgybHRZV2RsTG1NeUluMCZfbmNfaHQ9c2NvbnRlbnQtbWlhNS0xLmNkbmluc3RhZ3JhbS5jb20mX25jX2NhdD0xMDQmX25jX29jPVE2Y1oyUUhRQXd1WGwxTElLYVM3OTFRNi1IYmZZUm9lV1dpc1NMZGVKV2VIaTFNOXVuYklnQ1o1M2dyaTB2WEdFSXlRVk1rJl9uY19vaGM9Y1BWTERleUloZmNRN2tOdndIaWowX1QmX25jX2dpZD1sS2dKWjZ1NG1VeVBDbGlDdTNyNmp3JmVkbT1BUHMxN0NVQkFBQUEmY2NiPTctNSZvaD0wMF9BZnZZekhBdzExeWFnWVQwRVJYQ3pBM2ZNNmlEeG1zSHRLS3lSVV83aUQ0V3VnJm9lPTY5OEMwRDJBJl9uY19zaWQ9MTBkMTNiIiwiZmlsZW5hbWUiOiJUaHVtYm5haWxfNjEwNjI3ODMyXzE4Mzc4OTY4MTY0MTU4Nzg0XzgyMTI0NzE3NTAxNDU0NTY0Mzlfbi5qcGciLCJuYmYiOjE3NzA0MDA0OTIsImV4cCI6MTc3MDQwNDA5MiwiaWF0IjoxNzcwNDAwNDkyfQ.535YRFmLVTOr8uWX1DkKIOj1GwxVEcHuKSg-2cPv8ng');
+            /*Ensures the photo covers the whole screen nicely */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* Adds a slight white tint so the text is readable over the photo */
+            background-color: rgba(255, 255, 255, 0.6);
+            background-blend-mode: overlay;
+        }
+
+        .container {
+            position: relative;
+            /* Added a semi-transparent white box behind text for readability */
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            max-width: 90%;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff4d4d;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .gif-container img {
+            max-width: 300px;
+            width: 100%; /* Ensures responsiveness */
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: 600;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .gif-container img { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="ask-content">
+            <div class="gif-container">
+                <img id="main-gif" src="https://media.tenor.com/f0u5d77m0uUAAAAi/mocha-bear-hearts.gif" alt="Cute bear">
+            </div>
+            
+            <h1 id="question">Will you be my Valentine?</h1>
+
+            <div class="buttons">
+                <button class="btn" id="yesBtn" onclick="handleYes()">Yes</button>
+                <button class="btn" id="noBtn" onclick="handleNo()">No</button>
+            </div>
+        </div>
+
+        <div id="success-content" style="display: none;">
+            <div class="gif-container">
+                <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Happy bear">
+            </div>
+            <h1>YAY! See you on the 14th! ❤️</h1>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        
+        let yesSize = 1.2; // Initial font size in rem
+        let clickCount = 0;
+
+        const noTexts = [
+            "No", "Are you sure?", "Really sure?", "Think again!", "Last chance!", 
+            "Surely not?", "You might regret this!", "Give it another thought!", 
+            "Are you absolutely certain?", "This could be a mistake!", "Have a heart!", 
+            "Don't be so cold!", "Change of heart?", "Wouldn't you reconsider?", 
+            "Is that your final answer?", "You're breaking my heart ;("
+        ];
+
+        function handleNo() {
+            clickCount++;
+            // Make Yes button bigger
+            yesSize *= 1.3; 
+            yesBtn.style.fontSize = `${yesSize}rem`;
+            // Change No button text
+            const textIndex = Math.min(clickCount, noTexts.length - 1);
+            noBtn.innerText = noTexts[textIndex];
+        }
+
+        function handleYes() {
+            // 1. Hide asking content, show success content
+            document.getElementById('ask-content').style.display = 'none';
+            document.getElementById('success-content').style.display = 'block';
+            
+            // 2. Trigger Confetti!
+            triggerConfetti();
+        }
+
+        // Function to launch the confetti animation
+        function triggerConfetti() {
+            const count = 200;
+            const defaults = {
+                origin: { y: 0.7 }
+            };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55, });
+            fire(0.2, { spread: 60, });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45, });
+        }
+    </script>
+</body>
+</html>
